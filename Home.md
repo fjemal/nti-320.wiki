@@ -1,4 +1,5 @@
 Welcome to the nti-320 wiki!
+
 This is the assignment from the nagios book
 Read section 1.4.2 of the Nagios book and document how you would test a nagios plugin on a remote host.
 Nagios uses two program packages to test a nagios plugin on a remote host, check_icmp and check_ping to test remote host using Ping, which sends ICMP echo request packet and waits for an ICMP echo response. 
