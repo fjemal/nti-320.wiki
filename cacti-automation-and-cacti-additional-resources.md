@@ -1,6 +1,5 @@
 **cacti url**
-http://104.154.21.78/cacti/graph_view.php?action=tree&node=tbranch-4&hgd=&hyper=true
-
+http://35.184.54.201/cacti/graph_view.php?action=tree&node=tbranch-4&hgd=&hyper=true
 cacti-auto configuration script
 https://github.com/fjemal/nti-320/blob/master/automation_scripts/cacti-auto
 additional resources
