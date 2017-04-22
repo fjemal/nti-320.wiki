@@ -9,8 +9,9 @@ snmpwalk -c public <server.ip.address> -v2c | grep oid
 
 for more information about snmpwalk visit the following website:
 https://nsrc.org/workshops/ws-files/2011/sanog17/exercises/exercises-snmp-v1-v2c.html
-systemctl enable snmpd
-systemctl start snmpd
+
+sudo yum -y install net-snmp net-snmp-utils
+systemctl enable snmpd && systemctl start snmpd
 chkconfig snmpd on
 
 http://104.154.21.78/cacti
