@@ -6,6 +6,7 @@ The SNMP used by cacti, after the device installed and enabled the SNMP, cacti c
 2.The command to use to see all SNMP oids is snmpwalk
 
 snmpwalk -c public <server.ip.address> -v2c | grep oid
+
 for more information about snmpwalk visit the following website:
 https://nsrc.org/workshops/ws-files/2011/sanog17/exercises/exercises-snmp-v1-v2c.html
 systemctl enable snmpd
