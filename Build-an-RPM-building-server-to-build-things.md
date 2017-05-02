@@ -13,17 +13,14 @@ sudo yum install redhat-rpm-config
 #and then create the .rpmmacros file under your home directory overriding the default location of the RPM building tree to the one you created.
 mkdir -p ~/rpmbuild/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
 echo '%_topdir %(echo $HOME)/rpmbuild' > ~/.rpmmacros
-fadliebra2012@rpm-b rpmbuild]$ ls -l -all
-total 20
-drwxrwxr-x. 8 fadliebra2012 fadliebra2012  4096 May  1 22:09 .
-drwx------. 4 fadliebra2012 fadliebra2012  4096 May  2 18:12 ..
-drwxrwxr-x. 2 fadliebra2012 fadliebra2012     6 May  1 19:49 BUILD
-drwxr-xr-x. 2 fadliebra2012 fadliebra2012     6 May  1 21:31 BUILDROOT
-drwxrwxr-x. 2 fadliebra2012 fadliebra2012     6 May  1 19:49 RPMS
-drwxrwxr-x. 2 fadliebra2012 fadliebra2012     6 May  1 21:51 SOURCES
-drwxrwxr-x. 2 fadliebra2012 fadliebra2012     6 May  1 19:49 SPECS
-drwxrwxr-x. 2 fadliebra2012 fadliebra2012     6 May  1 19:49 SRPMS
-
+[fadliebra2012@rpm-b ~]$ ls -R rpmbuild/
+rpmbuild/:
+BUILD  BUILDROOT  RPMS  SOURCES  SPECS  SRPMS
+rpmbuild/BUILD:
+rpmbuild/BUILDROOT:
+rpmbuild/RPMS:
+rpmbuild/SOURCES:
+rpmbuild/SPECS:
 #you will most probably need to install make to build software (even software that is not written in C or in a compiled language usually uses Makefiles for its install process)
 
 
