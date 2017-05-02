@@ -83,4 +83,4 @@ make install DESTDIR=%{buildroot}
 
 #Once you have your spec file is ready run the below command
 
-rpmbuild -ba test.spec
+rpmbuild -ba <packagename>.spec
