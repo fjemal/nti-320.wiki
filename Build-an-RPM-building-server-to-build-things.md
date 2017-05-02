@@ -20,30 +20,28 @@ sudo yum install make
 
 
 
-Name:           test
+Name:           Test
 Version:        1.0
 Release:        1%{?dist}
-Summary:        Test server for centos 7
-Group:          NTI-320
-License:        open BSD licence
-URL:		 http://github.com/nti-320/wiki
-Source0:        test-1.0.tar.gz
-#BuildRequires:
-#Requires:
+Summary:        Test rpm spec file
+Group:          nti-320
+License:        open
+URL:            https://github.com/fjemal/nti-320/wiki/Build-an-RPM-building-server-to-build-things
+Source0:
+BuildRequires:
+Requires:
 %description
-A test for centos 7 servers package. This shows how to install package and create 
-build server using rpm.
+this simple test of rpm build servse
 %prep
-%setup %setup -n tengine-1.5.1
+%setup -q
 %build
 %configure
 make %{?_smp_mflags}
 %install
-rm -rf $RPM_BUILD_ROOT
-#make install DESTDIR=%{buildroot}
-make install DESTDIR=$RPM_BUILD_ROOT
+make install DESTDIR=%{buildroot}
 %files
 %doc
+%changelog
 
 #Anything with % before is a a Macros. Macros can be used to set a variable, and there are a few that are already set. 
 #To see these macros look in /usr/lib/rpm/macros or /usr/share/doc/rpm-[version]/macros, where [version] is the version of rpm
