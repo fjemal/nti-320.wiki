@@ -26,8 +26,13 @@ drwxrwxr-x. 2 fadliebra2012 fadliebra2012     6 May  1 19:49 SRPMS
 
 #you will most probably need to install make to build software (even software that is not written in C or in a compiled language usually uses Makefiles for its install process)
 
-sudo yum install make
 
+sudo yum install make
+BUILD. BUILD is used as scratch space to actually compile the software.
+RPMS. RPMS contains the binary RPM that rpmbuild builds.
+SOURCES. SOURCES is for source code.
+SPECS. SPECS contains your spec file or files—one spec file per RPM you want to build.
+SRPMS. SRPMS contains the source RPM built during the process.
 
 
 Name:           Test
