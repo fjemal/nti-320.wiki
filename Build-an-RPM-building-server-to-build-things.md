@@ -81,6 +81,8 @@ make install DESTDIR=%{buildroot}
 
 %files : The list of files that will be installed.
 
+sudo yum -y install yum-utils
+
 #Once you have your spec file is ready run the below command
 
 rpmbuild -ba <packagename>.spec
