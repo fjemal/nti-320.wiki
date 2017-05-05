@@ -83,6 +83,7 @@ make install DESTDIR=%{buildroot}
 
 sudo yum -y install yum-utils
 
+yum install gcc -y
 #Once you have your spec file is ready run the below command
 
 rpmbuild -ba <packagename>.spec
