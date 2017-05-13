@@ -57,8 +57,8 @@
         host_notification_period        24x7
         host_notification_options       d,u,r,f,s
         host_notification_commands      notify-host-by-email
-}
-define contact{
+    }
+    define contact{
         contact_name                    memediumpriority
         use                             generic-contact
         alias                           Me Medium priority
@@ -69,8 +69,8 @@ define contact{
         host_notification_period        24x7
         host_notification_options       d,u,r,f,s
         host_notification_commands      notify-host-by-email
-}
-define contact{
+    }
+    define contact{
         contact_name                    mehighpriority
         use                             generic-contact
         alias                           Me High Priority
@@ -81,35 +81,35 @@ define contact{
         host_notification_period        24x7
         host_notification_options       d,u,r,f,s
         host_notification_commands      notify-host-by-email
-}
-###############################################################################
-###############################################################################
-#
-# CONTACT GROUPS
-#
-###############################################################################
-###############################################################################
-# We only have one contact in this simple configuration file, so there is
-# no need to create more than one contact group.
-define contactgroup{
+    }
+    ###############################################################################
+    ###############################################################################
+    #
+   # CONTACT GROUPS
+    #
+    ###############################################################################
+    ###############################################################################
+   # We only have one contact in this simple configuration file, so there is
+    # no need to create more than one contact group.
+    define contactgroup{
         contactgroup_name               admins
         alias                           Nagios Administrators
         members                         nagiosadmin
        }
-define contactgroup{
+    define contactgroup{
         contactgroup_name               low
         alias                           Low Priority Alerts
         members                         melowpriority
         }
-define contactgroup{
+    define contactgroup{
         contactgroup_name               medium
         alias                           Medium Priority Alerts
         members                         memediumpriority
        }
-define contactgroup{ 
+    define contactgroup{ 
         contactgroup_name               high
         alias                           High Priority Alerts
         members                         mehighpriority
       }
-#
+   #
                                                     
