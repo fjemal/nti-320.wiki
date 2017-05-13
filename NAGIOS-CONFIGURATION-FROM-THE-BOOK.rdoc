@@ -34,6 +34,7 @@ defined above)
         host_notification_options       d,u,r,f,s
         host_notification_commands      notify-host-by-email,notify-service-by-pager
 }
+
 define contact{
         contact_name                    monoadmin
         use                             generic-contact
@@ -47,6 +48,7 @@ define contact{
         host_notification_options       d,u,r,f,s
         host_notification_commands      notify-host-by-email,notify-service-by-pager
 }
+
 define contact{
         contact_name                    melowpriority
         use                             generic-contact
@@ -59,6 +61,7 @@ define contact{
         host_notification_options       d,u,r,f,s
         host_notification_commands      notify-host-by-email
 }
+
 define contact{
         contact_name                    memediumpriority
         use                             generic-contact
@@ -71,6 +74,7 @@ define contact{
         host_notification_options       d,u,r,f,s
         host_notification_commands      notify-host-by-email
 }
+
 define contact{
         contact_name                    mehighpriority
         use                             generic-contact
@@ -80,6 +84,7 @@ define contact{
         host_notification_options       d,u,r,f,s
         host_notification_commands      notify-host-by-email
 }
+
 ###############################################################################
 ###############################################################################
 #
@@ -91,27 +96,33 @@ define contact{
 # no need to create more than one contact group.
 # We only have one contact in this simple configuration file, so there is
 # no need to create more than one contact group.
+
 define contactgroup{
         contactgroup_name               admins
         alias                           Nagios Administrators
         members                         nagiosadmin
        }
+
 define contactgroup{
         contactgroup_name               low
         alias                           Low Priority Alerts
         members                         melowpriority
         }
+
 define contactgroup{
         contactgroup_name               medium
         alias                           Medium Priority Alerts
         members                         memediumpriority
        }
+
 define contactgroup{
         contactgroup_name               high
         alias                           High Priority Alerts
         members                         mehighpriority
       }
+
 # Define a host
+
 define host {
         use                             linux-server
         host_name                       mono-serve
@@ -123,7 +134,9 @@ define host {
         notification_period             24x7
        contacts                        mono-serveadmin,high_priority,medium_priority,low_priority
 }
+
 #Ping:
+
 define service{
         use                             generic-service         ; Name of service template to use
         host_name                       mono-serve
@@ -132,6 +145,7 @@ define service{
         contact_groups                  admins,high,medium,low
       contacts                          mono-serveadmin,mehighpriority,memediumpriority
     }
+
 define service{
         use                             generic-service         ; Name of service template to use
         host_name                       mono-serve
@@ -140,9 +154,10 @@ define service{
          contact_groups                 high
       contacts                          mehighpriority
         }
+
 # Define a service to check the number of currently running processes
-# on the test-1-nti-320 machine.  Warning if > 250 processes, critical if
-# > 400 processes.
+
+
 define service{
         use                             generic-service         ; Name of service template to use
         host_name                       mono-serve
@@ -151,8 +166,10 @@ define service{
            contact_groups               high
       contacts                          mehighpriority
         }
+
 # Define a service to check the load on the mono machine.
-      define service{
+     
+ define service{
         use                             generic-service         ; Name of service template to use
         host_name                       mono-serve
         service_description             Current Load
@@ -160,6 +177,7 @@ define service{
         contact_groups                  low
       contacts                          melowpriority
         }
+
 define service{
         use                            generic-service
         host_name                      mono-serve
