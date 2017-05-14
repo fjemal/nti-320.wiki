@@ -162,8 +162,8 @@
         use                             generic-service         ; Name of service template to use
         host_name                       mono-serve
         service_description             Total Processes
-          check_command                                 check_nrpe!check_procs!250!400!RSZDT
-           contact_groups               high
+        check_command                                 check_nrpe!check_procs!250!400!RSZDT
+       contact_groups               high
       contacts                          mehighpriority
         }
 
