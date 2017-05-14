@@ -132,7 +132,7 @@
         check_period                    24x7
         notification_interval           30
         notification_period             24x7
-       contacts                        mono-serveadmin,high_priority,medium_priority,low_priority
+       contacts                        mono-serveadmin,mehighpriority,memediumpriority,melowpriority
     }
 
     #Ping:
