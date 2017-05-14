@@ -1,16 +1,16 @@
      ###############################################################################
-    # CONTACTS.CFG - SAMPLE CONTACT/CONTACTGROUP DEFINITIONS 
-   #
+     # CONTACTS.CFG - SAMPLE CONTACT/CONTACTGROUP DEFINITIONS 
+     #
     #
     # NOTES: This config file provides you with some example contact and contact
     #        group definitions that you can reference in host and service
     #        definitions.
-   #       
+    #       
     #        You don't need to keep these definitions in a separate file from your
     #        other object definitions.  This has been done just to make things
-   #         easier to understand.
-   #
-   ###############################################################################
+    #         easier to understand.
+    #
+    ###############################################################################
     ###############################################################################
     ###############################################################################
     #
@@ -60,9 +60,9 @@
         host_notification_period        24x7
         host_notification_options       d,u,r,f,s
         host_notification_commands      notify-host-by-email
-    }
+        }
 
-define contact{
+    define contact{
         contact_name                    memediumpriority
         use                             generic-contact
         alias                           Me Medium priority
@@ -73,9 +73,9 @@ define contact{
         host_notification_period        24x7
         host_notification_options       d,u,r,f,s
         host_notification_commands      notify-host-by-email
-}
+    }
 
-define contact{
+    define contact{
         contact_name                    mehighpriority
         use                             generic-contact
         alias                           Me High Priority
@@ -83,47 +83,47 @@ define contact{
         service_notification_period     24x7
         host_notification_options       d,u,r,f,s
         host_notification_commands      notify-host-by-email
-}
+    }
 
-###############################################################################
-###############################################################################
-#
-# CONTACT GROUPS
-#
-###############################################################################
-###############################################################################
-# We only have one contact in this simple configuration file, so there is
-# no need to create more than one contact group.
-# We only have one contact in this simple configuration file, so there is
-# no need to create more than one contact group.
+    ###############################################################################
+    ###############################################################################
+    #
+    # CONTACT GROUPS
+    #
+    ###############################################################################
+    ###############################################################################
+    # We only have one contact in this simple configuration file, so there is
+    # no need to create more than one contact group.
+    # We only have one contact in this simple configuration file, so there is
+    # no need to create more than one contact group.
 
-define contactgroup{
+    define contactgroup{
         contactgroup_name               admins
         alias                           Nagios Administrators
         members                         nagiosadmin
        }
 
-define contactgroup{
+    define contactgroup{
         contactgroup_name               low
         alias                           Low Priority Alerts
         members                         melowpriority
         }
 
-define contactgroup{
+    define contactgroup{
         contactgroup_name               medium
         alias                           Medium Priority Alerts
         members                         memediumpriority
        }
 
-define contactgroup{
+    define contactgroup{
         contactgroup_name               high
         alias                           High Priority Alerts
         members                         mehighpriority
       }
 
-# Define a host
+    # Define a host
 
-define host {
+   define host {
         use                             linux-server
         host_name                       mono-serve
         alias                           mono-serve
@@ -133,11 +133,11 @@ define host {
         notification_interval           30
         notification_period             24x7
        contacts                        mono-serveadmin,high_priority,medium_priority,low_priority
-}
+    }
 
-#Ping:
+    #Ping:
 
-define service{
+    define service{
         use                             generic-service         ; Name of service template to use
         host_name                       mono-serve
         service_description             Root Partition
@@ -146,7 +146,7 @@ define service{
       contacts                          mono-serveadmin,mehighpriority,memediumpriority
     }
 
-define service{
+    define service{
         use                             generic-service         ; Name of service template to use
         host_name                       mono-serve
         service_description             Current Users
@@ -155,10 +155,10 @@ define service{
       contacts                          mehighpriority
         }
 
-# Define a service to check the number of currently running processes
+    # Define a service to check the number of currently running processes
 
 
-define service{
+    define service{
         use                             generic-service         ; Name of service template to use
         host_name                       mono-serve
         service_description             Total Processes
@@ -167,9 +167,9 @@ define service{
       contacts                          mehighpriority
         }
 
-# Define a service to check the load on the mono machine.
+    # Define a service to check the load on the mono machine.
      
- define service{
+     define service{
         use                             generic-service         ; Name of service template to use
         host_name                       mono-serve
         service_description             Current Load
@@ -178,7 +178,7 @@ define service{
       contacts                          melowpriority
         }
 
-define service{
+    define service{
         use                            generic-service
         host_name                      mono-serve
         service_description            Check RAM
