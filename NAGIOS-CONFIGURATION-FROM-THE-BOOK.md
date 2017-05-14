@@ -123,7 +123,7 @@
 
     # Define a host
 
-   define host {
+    define host {
         use                             linux-server
         host_name                       mono-serve
         alias                           mono-serve
@@ -144,7 +144,7 @@
         check_command                                 check_nrpe!check_disk!20%!10%!/
         contact_groups                  admins,high,medium,low
       contacts                          mono-serveadmin,mehighpriority,memediumpriority
-    }
+       }
 
     define service{
         use                             generic-service         ; Name of service template to use
@@ -169,7 +169,7 @@
 
     # Define a service to check the load on the mono machine.
      
-     define service{
+    define service{
         use                             generic-service         ; Name of service template to use
         host_name                       mono-serve
         service_description             Current Load
