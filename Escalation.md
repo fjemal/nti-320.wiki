@@ -2,8 +2,8 @@
 ![Escalation](https://github.com/fjemal/nti-320/blob/master/Screenshot%20(105).png)
 
 
-Network Escalation
-    Client Servers
+****Network Escalation****
+    ****Client Servers****
 
     Impact: users have problem accessing the servers, getting error message
     Priority: High
