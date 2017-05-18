@@ -87,3 +87,6 @@ yum install gcc -y
 #Once you have your spec file is ready run the below command
 
 rpmbuild -ba <packagename>.spec
+
+
+#### The link bellow is additionally notes of spec files###
