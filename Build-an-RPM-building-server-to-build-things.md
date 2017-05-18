@@ -71,7 +71,7 @@ make install DESTDIR=%{buildroot}
 
 #The value of the macro is returned by putting the name of the macro in curly braces: %{ }.
 
-%description : Add a short description of your package.
+%description : a short description of package.
 
 %prep : Here is where you file will be untared Just use %setup -q here and it will untar it.
 
