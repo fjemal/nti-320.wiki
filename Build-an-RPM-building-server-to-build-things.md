@@ -90,3 +90,4 @@ rpmbuild -ba <packagename>.spec
 
 
 #### The link bellow is additionally notes of spec files###
+https://github.com/fjemal/nti-320/blob/master/spec%20file%20note
