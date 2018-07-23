@@ -40,7 +40,6 @@ systemctl enable snmpd && systemctl start snmpd
    access myGroup    ""    any    noauth     exact    all    all    none
 
 #This is the output after I tested the SNPM
-
 [root@cacti fadliebdra2012]# snmpwalk -c myCommunity 10.138.0.2 -v2c
 SNMPv2-MIB::sysDescr.0 = STRING: Linux cacti 3.10.0-862.6.3.el7.x86_64 #1 SMP Tue Jun 26 16:32:21 UTC 2018 x86_64
 SNMPv2-MIB::sysObjectID.0 = OID: NET-SNMP-MIB::netSnmpAgentOIDs.10
@@ -74,3 +73,54 @@ SNMPv2-MIB::sysORUpTime.2 = Timeticks: (3) 0:00:00.03
 SNMPv2-MIB::sysORUpTime.3 = Timeticks: (3) 0:00:00.03
 SNMPv2-MIB::sysORUpTime.4 = Timeticks: (3) 0:00:00.03
 SNMPv2-MIB::sysORUpTime.5 = Timeticks: (3) 0:00:00.03
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
