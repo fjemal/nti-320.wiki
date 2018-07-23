@@ -39,12 +39,13 @@ systemctl enable snmpd && systemctl start snmpd
    view all included .1
    access myGroup    ""    any    noauth     exact    all    all    none
 
-#This is the output after I tested the SNPM
-[root@cacti fadliebdra2012]# snmpwalk -c myCommunity 10.138.0.2 -v2c
-SNMPv2-MIB::sysDescr.0 = STRING: Linux cacti 3.10.0-862.6.3.el7.x86_64 #1 SMP Tue Jun 26 16:32:21 UTC 2018 x86_64
-SNMPv2-MIB::sysObjectID.0 = OID: NET-SNMP-MIB::netSnmpAgentOIDs.10
-DISMAN-EVENT-MIB::sysUpTimeInstance = Timeticks: (162886) 0:27:08.86
-SNMPv2-MIB::sysContact.0 = STRING: root@localhost
+
+   #This is the output after I tested the SNPM
+   [root@cacti fadliebdra2012]# snmpwalk -c myCommunity 10.138.0.2 -v2c
+   SNMPv2-MIB::sysDescr.0 = STRING: Linux cacti 3.10.0-862.6.3.el7.x86_64 #1 SMP Tue Jun 26 16:32:21 UTC 2018 x86_64
+   SNMPv2-MIB::sysObjectID.0 = OID: NET-SNMP-MIB::netSnmpAgentOIDs.10
+   DISMAN-EVENT-MIB::sysUpTimeInstance = Timeticks: (162886) 0:27:08.86
+   SNMPv2-MIB::sysContact.0 = STRING: root@localhost
 SNMPv2-MIB::sysName.0 = STRING: cacti
 SNMPv2-MIB::sysLocation.0 = STRING: Unknown
 SNMPv2-MIB::sysORLastChange.0 = Timeticks: (3) 0:00:00.03
