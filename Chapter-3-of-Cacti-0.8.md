@@ -19,25 +19,25 @@ To install SNMP tools, run the following command.
 sudo yum -y install net-snmp net-snmp-utils
 systemctl enable snmpd && systemctl start snmpd
 
-chkconfig snmpd on
+  chkconfig snmpd on
 
-Copy snmp file and create a new one.
-mv /etc/snmp/snmpd.conf /etc/snmp/snmpd.conf.orig
-touch /etc/snmp/snmpd.conf
-Then edit an SNMP config to look like the following.
+   Copy snmp file and create a new one.
+   mv /etc/snmp/snmpd.conf /etc/snmp/snmpd.conf.orig
+   touch /etc/snmp/snmpd.conf
+   Then edit an SNMP config to look like the following.
 
-vim /etc/snmp/snmpd.conf
+   vim /etc/snmp/snmpd.conf
 
-# A user 'myUser' is being defined with the community string 'myCommunity' and source network 10.138.0.0/24
+   # A user 'myUser' is being defined with the community string 'myCommunity' and source network 10.138.0.0/24
 
-com2sec myUser 10.138.0.0/24 myCommunity
+   com2sec myUser 10.138.0.0/24 myCommunity
 
-# myUser is added into the group 'myGroup' and the permission of the group is defined
+   # myUser is added into the group 'myGroup' and the permission of the group is defined
 
-group    myGroup    v1         myUser
-group    myGroup    v2c        myUser
-view all included .1
-access myGroup    ""    any    noauth     exact    all    all    none
+   group    myGroup    v1         myUser
+   group    myGroup    v2c        myUser
+   view all included .1
+   access myGroup    ""    any    noauth     exact    all    all    none
 
 
 
