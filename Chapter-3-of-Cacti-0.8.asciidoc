@@ -4,7 +4,7 @@ SNMP (Simple Network Management Protocol).SNMP, or Simple Network Management Pro
  is widely used to communicate with and monitor network devices via IP Addresses
 and used to gather data on what is going on within a device, such as load, hard disk states, bandwidth and so on.
 The SNMP used by cacti, after the device installed and enabled the SNMP, cacti collects SNMP feeds from those devices
-2. What Command would you use to see all SNMP oids server?
+ 2. What Command would you use to see all SNMP oids server?
 
 The command to use to see all SNMP oids on the server is snmpwalk. 
 
