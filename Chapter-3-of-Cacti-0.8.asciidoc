@@ -6,7 +6,7 @@ and used to gather data on what is going on within a device, such as load, hard 
 The SNMP used by cacti, after the device installed and enabled the SNMP, cacti collects SNMP feeds from those devices
 2. What Command would you use to see all SNMP oids server?
 
-The command to use to see all SNMP oids on the server is snmpwalk. OIDs 
+The command to use to see all SNMP oids on the server is snmpwalk. 
 
 snmpwalk -c public <server.ip.address> -v2c | grep oid
 
