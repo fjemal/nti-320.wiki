@@ -13,7 +13,8 @@ snmpwalk -c public <server.ip.address> -v2c | grep oid
 for more information about snmpwalk visit the following website:
 https://nsrc.org/workshops/ws-files/2011/sanog17/exercises/exercises-snmp-v1-v2c.html
 
-3) Make graphs for an additional machine on your network after you install, enable and start SNMP on that machine.  Document your steps bellow.
+3) Make graphs for an additional machine on your network after you install, enable and start SNMP on that machine.  Document your steps below.
+
 To install SNMP tools, run the following command and restart.
 
 sudo yum -y install net-snmp net-snmp-utils
@@ -21,7 +22,7 @@ systemctl enable snmpd && systemctl start snmpd
 
   chkconfig snmpd on
 
-   Copy snmp file and create a new one.
+  ## Copy snmp file and create a new one.
    mv /etc/snmp/snmpd.conf /etc/snmp/snmpd.conf.orig
    touch /etc/snmp/snmpd.conf
    Then edit an SNMP config to look like the following.
@@ -39,6 +40,10 @@ systemctl enable snmpd && systemctl start snmpd
    view all included .1
    access myGroup    ""    any    noauth     exact    all    all    none
 
+##Restart snmpd service, and add it to startup service list
+
+service snmpd restart
+chkconfig snmpd on
 
    #This is the output after I tested the SNPM
 [root@cacti fadliebdra2012]# snmpwalk -c myCommunity 10.138.0.2 -v2c
@@ -75,6 +80,9 @@ SNMPv2-MIB::sysORUpTime.3 = Timeticks: (3) 0:00:00.03
 SNMPv2-MIB::sysORUpTime.4 = Timeticks: (3) 0:00:00.03
 SNMPv2-MIB::sysORUpTime.5 = Timeticks: (3) 0:00:00.03
 
+##Log in to Cacti and Add a Device
+sign in cacti server using default admin user and admin password,
+then change the user and password.
 
 
 
