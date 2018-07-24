@@ -1,4 +1,4 @@
-1) What is SNMP? How is it used by Cacti?
+  1) What is SNMP? How is it used by Cacti?
 
 SNMP (Simple Network Management Protocol).SNMP, or Simple Network Management Protocol,
  is widely used to communicate with and monitor network devices via IP Addresses
