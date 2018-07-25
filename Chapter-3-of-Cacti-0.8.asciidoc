@@ -28,25 +28,24 @@ systemctl enable snmpd && systemctl start snmpd
    touch /etc/snmp/snmpd.conf
    Then edit an SNMP config to look like the following.
 
-   vim /etc/snmp/snmpd.conf
+  # vim /etc/snmp/snmpd.conf
 
    # A user 'myUser' is being defined with the community string 'myCommunity' and source network 10.138.0.0/24
 
    com2sec myUser 10.138.0.0/24 myCommunity
 
-   # myUser is added into the group 'myGroup' and the permission of the group is defined
-
    group    myGroup    v1         myUser
    group    myGroup    v2c        myUser
    view all included .1
-   access myGroup    ""    any    noauth     exact    all    all    none
+   access myGroup    ""    any      exact    AllView    none
 
 ##Restart snmpd service, and add it to startup service list
 
 service snmpd restart
+#Configure SNMP to start when the server boots.
 chkconfig snmpd on
-
-   #This is the output after I tested the SNPM
+ 
+    #On your SNMP lookup server, you can do the following to perform a quick SNMP test to ensure that it’s working.
 [root@cacti fadliebdra2012]# snmpwalk -c myCommunity 10.138.0.2 -v2c
 SNMPv2-MIB::sysDescr.0 = STRING: Linux cacti 3.10.0-862.6.3.el7.x86_64 #1 SMP Tue Jun 26 16:32:21 UTC 2018 x86_64
 SNMPv2-MIB::sysObjectID.0 = OID: NET-SNMP-MIB::netSnmpAgentOIDs.1
@@ -81,9 +80,12 @@ SNMPv2-MIB::sysORUpTime.3 = Timeticks: (3) 0:00:00.03
 SNMPv2-MIB::sysORUpTime.4 = Timeticks: (3) 0:00:00.03
 SNMPv2-MIB::sysORUpTime.5 = Timeticks: (3) 0:00:00.03
 
-##Log in to Cacti and Add a Device
-sign in cacti server using default admin user and admin password,
-then change the user and password.
+ ##1.To add devices, login as admin and go to console in the Cacti admin panel. Click Console > Devices.
+    2. Add Devices, go through devices parameter, 
+    3. Description- The name that will be displayed and hostname the IP address of the server
+    3. Chose Version 2 of SNMP version
+    4. myCommunity- The SNMP community string 
+#finally you can create the graph for your servers
 
 
 
